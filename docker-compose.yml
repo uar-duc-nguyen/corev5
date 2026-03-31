@@ -1,0 +1,66 @@
+version: "3"
+services:
+  php56:
+    image: cr.secure.upandrunningsoftware.com/uar-public/docker-library/php:5.6-dev
+    volumes:
+      - "php56-root:/home/localu/app"
+      - "${PWD}/src:/home/localu/app/src"
+      - "${PWD}/spec:/home/localu/app/spec"
+      - "${PWD}/bin:/home/localu/app/bin"
+      - "${PWD}/composer.json:/home/localu/app/composer.json"
+      - "${PWD}/configure.php:/home/localu/app/configure.php"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpcs.xml"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpspec.php8.yml"
+      - "${PWD}/psalm.xml:/home/localu/app/psalm.xml"
+      - "php56-composer:/home/localu/.composer"
+  php72:
+    image: cr.secure.upandrunningsoftware.com/uar-public/docker-library/php:7.2-dev
+    volumes:
+      - "php72-root:/home/localu/app"
+      - "${PWD}/src:/home/localu/app/src"
+      - "${PWD}/spec:/home/localu/app/spec"
+      - "${PWD}/bin:/home/localu/app/bin"
+      - "${PWD}/composer.json:/home/localu/app/composer.json"
+      - "${PWD}/configure.php:/home/localu/app/configure.php"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpcs.xml"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpspec.php8.yml"
+      - "${PWD}/psalm.xml:/home/localu/app/psalm.xml"
+      - "php72-composer:/home/localu/.composer"
+  php74: 
+    image: cr.secure.upandrunningsoftware.com/uar-public/docker-library/php:7.4-dev
+    volumes:
+      - "php74-root:/home/localu/app"
+      - "${PWD}/src:/home/localu/app/src"
+      - "${PWD}/spec:/home/localu/app/spec"
+      - "${PWD}/bin:/home/localu/app/bin"
+      - "${PWD}/composer.json:/home/localu/app/composer.json"
+      - "${PWD}/configure.php:/home/localu/app/configure.php"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpcs.xml"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpspec.php8.yml"
+      - "${PWD}/psalm.xml:/home/localu/app/psalm.xml"
+      - "php74-composer:/home/localu/.composer"
+  php80: 
+    image: cr.secure.upandrunningsoftware.com/uar-public/docker-library/php:8.0-dev
+    volumes:
+      - "php80-root:/home/localu/app"
+      - "${PWD}/src:/home/localu/app/src"
+      - "${PWD}/spec:/home/localu/app/spec"
+      - "${PWD}/bin:/home/localu/app/bin"
+      - "${PWD}/composer.json:/home/localu/app/composer.json"
+      - "${PWD}/configure.php:/home/localu/app/configure.php"
+      - "${PWD}/phpcs.xml:/home/localu/app/phpcs.xml"
+      - "${PWD}/phpspec.php8.yml:/home/localu/app/phpspec.php8.yml"
+      - "${PWD}/psalm.xml:/home/localu/app/psalm.xml"
+      - "${PWD}/coverage:/home/localu/app/coverage"
+      - "php80-composer:/home/localu/.composer"
+    environment:
+      - XDEBUG_MODE=coverage
+volumes:
+  php56-root:
+  php72-root:
+  php74-root:
+  php80-root:
+  php56-composer:
+  php72-composer:
+  php74-composer:
+  php80-composer:

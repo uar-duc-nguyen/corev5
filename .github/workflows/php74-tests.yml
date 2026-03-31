@@ -1,0 +1,31 @@
+name: PHP 7.4 - Tests
+
+on:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: [self-hosted, php7.4]
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Validate composer.json and composer.lock
+      run: composer validate --strict
+
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
+
+    - name: Check PHP Syntax
+      run: bin/lint.sh
+      
+    - name: Check Code Style
+      run: bin/style.sh
+      
+    - name: Analyse Code
+      run: bin/analyse.sh
+
+    - name: Run Unit Tests
+      run: bin/test.sh
+      
+    - name: Check Code Coverage
+      run: bin/coverage.sh
